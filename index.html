@@ -1,0 +1,187 @@
+import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
+import { products } from '../data';
+
+export default function Home() {
+  return (
+    <div className="flex flex-col">
+      {/* Hero */}
+      <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-background">
+        <div className="absolute inset-0 z-0">
+          <img 
+            alt="Cinematic high-fashion" 
+            className="w-full h-full object-cover brightness-75 transition-transform duration-[3000ms] hover:scale-110" 
+            src="/src/assets/images/regenerated_image_1778061931874.jpg"
+          />
+          <div className="absolute inset-0 bg-primary/10"></div>
+        </div>
+        
+        <div className="relative z-10 text-center px-6">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[40px] md:text-[70px] font-serif uppercase tracking-[0.3em] font-light leading-tight md:leading-[95px] text-white mb-8"
+          >
+            Seoul's Finest,<br /><span className="italic">Now Yours.</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 1 }}
+            className="font-sans uppercase tracking-[0.5em] text-sm text-white/80 mb-12"
+          >
+            2026 Collection
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+          >
+            <Link 
+              to="/shop" 
+              className="bg-white text-primary px-16 py-5 label-lg hover:bg-zinc-100 hera-transition sharp-edge inline-block"
+            >
+              Explore Collection
+            </Link>
+          </motion.div>
+        </div>
+
+        <motion.div 
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 3, repeat: Infinity }}
+          className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white opacity-40"
+        >
+          <span className="material-symbols-outlined">expand_more</span>
+        </motion.div>
+      </section>
+
+      {/* New In Seoul Section */}
+      <section className="py-32 px-8 md:px-16 max-w-[1440px] mx-auto w-full">
+        <div className="flex flex-col md:flex-row justify-between items-baseline mb-20 border-b border-outline-variant/30 pb-8">
+          <h2 className="display-lg uppercase tracking-tighter text-primary">New In</h2>
+          <p className="label-lg text-on-surface-variant tracking-widest mt-4 md:mt-0 font-medium">Curated Weekly Updates</p>
+        </div>
+
+        <div className="grid grid-cols-12 gap-12">
+          {/* Large Feature Card */}
+          <div className="col-span-12 md:col-span-7 group cursor-pointer">
+            <Link to={`/product/${products[0]?.id || 1}`} className="block">
+              <div className="overflow-hidden bg-surface-container mb-8 aspect-[4/5] relative hera-transition">
+                <img 
+                  alt="Product Feature" 
+                  className="w-full h-full object-cover hera-transition group-hover:scale-105" 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9_MwKquyA4Cy7_0fxb3LSBo9XOEx_L7xNc2Gh2_ctfs8EKhX5avqTPGGRXSwgsLkh2O99eKQjgf3CLVWN93PLqihSuBZCdfwlxrzucRIljQVi_92JSFNBuGRcZvOdzo4I0sn7DW8f-V55thhDTsgVk6a-krPor1c_iEL5Hkh28KU71xi_Spzo9A0XXdfrYVKWCIZA3FzpP0OiMxQKdszpX0ydwkwNviYBT7vAftgVJ_L_WKoXC9ujYuNaueNze6g_B57lWoWPgAhp"
+                />
+              </div>
+              <span className="label-sm text-on-surface-variant block mb-2">The Structured Wool Coat</span>
+              <h3 className="headline-md text-primary">Namsan Oversized Collection</h3>
+              <p className="body-md text-on-surface-variant mt-2">MYR 1,280.00</p>
+            </Link>
+          </div>
+
+          {/* Secondary Cards */}
+          <div className="col-span-12 md:col-span-5 flex flex-col gap-12 md:mt-24">
+            <Link to={`/product/${products[1]?.id || 2}`} className="group cursor-pointer block">
+              <div className="overflow-hidden bg-surface-container mb-6 aspect-square hera-transition">
+                <img 
+                  alt="Product Feature" 
+                  className="w-full h-full object-cover hera-transition group-hover:scale-105" 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0ncqXP6x1l3U4G5E7Jw4OxPkL7bDOH6WHXfA4JerRWlS7C6MT5XVYOX0aI3MNtM09gBXHikPljol6gmquk0AVFpEAu6hwWW9VvDefUjqyj8y8FYDCW329xRZ8N9YzJrm8nMOUWaVuzpWHRGjjNYTl4N3do6eTk8VuJi_xJdlUyk7EBTSoktjvS1iR74w5FIcAdsjQmxWiTCgS_1McTBd0FNvItGnuO0cwn0M5eN1pgpkYtp0G7vjfjgaPH4wX3XbnP80PEbiI5Hqs"
+                />
+              </div>
+              <span className="label-sm text-on-surface-variant block mb-2">Essentials</span>
+              <h3 className="headline-md text-primary">Silk Pleated Trousers</h3>
+              <p className="body-md text-on-surface-variant mt-2">MYR 850.00</p>
+            </Link>
+
+            <Link to={`/product/${products[2]?.id || 3}`} className="group cursor-pointer block">
+              <div className="overflow-hidden bg-surface-container mb-6 aspect-[3/4] hera-transition">
+                <img 
+                  alt="Product Feature" 
+                  className="w-full h-full object-cover hera-transition group-hover:scale-105" 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAytDCldy6D0vrOHyHBUFvaPzWDl6mmPrYNVpE_ScYe6rMPX-gg--9jI8WbHUS2a1rvxe8gc5OfhUG5BgtRldSpTWmLXbsM-M_MLyjuITAoXWrcURSprAVBADVF2OdDeozGhqhN3LWs-qQ2ECy3HiTJcIiSNuQcxAFhKhUg0_vJugesppaK7P6Jjb6_DJDhUPMWZkljolj032OjFcq_EHv0BSZAYYNNK5Iuk8EJOzcIQUhgdUTvU-9SNer0pGCn13YhQFT9eZBlrPHi"
+                />
+              </div>
+              <span className="label-sm text-on-surface-variant block mb-2">Accessories</span>
+              <h3 className="headline-md text-primary">Box Leather Tote</h3>
+              <p className="body-md text-on-surface-variant mt-2">MYR 2,100.00</p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Best Sellers Section */}
+      <section className="py-32 px-8 md:px-16 max-w-[1440px] mx-auto w-full">
+        <div className="text-center mb-24">
+          <span className="label-sm text-on-surface-variant mb-4 block">The Essentials</span>
+          <h2 className="display-lg text-primary uppercase tracking-tighter">Best Sellers</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+          {products.slice(0, 3).map((product) => (
+            <Link key={`best-${product.id}`} to={`/product/${product.id}`} className="group cursor-pointer block">
+              <div className="overflow-hidden bg-surface-container mb-8 aspect-[4/5] hera-transition">
+                <img 
+                  alt={product.name} 
+                  className="w-full h-full object-cover hera-transition group-hover:scale-105" 
+                  src={product.images[0]}
+                />
+              </div>
+              <div className="flex justify-between items-start">
+                <div>
+                  <span className="label-sm text-on-surface-variant text-[10px] block mb-1">Seoul Archive</span>
+                  <h3 className="headline-md text-lg text-primary">{product.name}</h3>
+                </div>
+                <p className="body-md text-primary font-bold">MYR {product.price.toLocaleString()}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Styling With Section */}
+      <section className="py-32 px-8 md:px-16 bg-surface-container-low border-y border-outline-variant/30">
+        <div className="max-w-[1440px] mx-auto w-full">
+          <div className="flex flex-col md:flex-row justify-between items-baseline mb-20">
+            <div>
+              <h2 className="display-lg uppercase tracking-tighter text-primary">Styling With</h2>
+              <p className="body-lg text-on-surface-variant mt-2">Elevated accents for the modern silhouette.</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {products.filter(p => p.category === 'Jewelry' || p.category === 'Shoes').map((product) => (
+              <Link key={`styling-${product.id}`} to={`/product/${product.id}`} className="group flex flex-col md:flex-row gap-8 items-center hera-transition">
+                <div className="w-full md:w-1/2 aspect-square overflow-hidden bg-surface-container hera-transition">
+                  <img 
+                    alt={product.name} 
+                    className="w-full h-full object-cover hera-transition group-hover:scale-105" 
+                    src={product.images[0]}
+                  />
+                </div>
+                <div className="w-full md:w-1/2">
+                  <span className="label-sm text-on-surface-variant block mb-2 uppercase tracking-widest">{product.category}</span>
+                  <h3 className="headline-md text-2xl text-primary mb-4">{product.name}</h3>
+                  <p className="body-md text-on-surface-variant mb-8 line-clamp-3 leading-relaxed">{product.description}</p>
+                  <span className="label-lg border-b border-primary pb-1 text-primary group-hover:text-on-surface-variant group-hover:border-on-surface-variant hera-transition">
+                    Shop {product.category}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Section */}
+      <section className="py-32 flex flex-col items-center text-center px-8 bg-surface-container-low">
+        <div className="max-w-3xl">
+          <h4 className="display-lg italic text-primary mb-8 leading-relaxed">"Fashion is the armor to survive the reality of everyday life."</h4>
+          <p className="label-sm text-on-surface-variant">— The Hera Manifesto</p>
+        </div>
+      </section>
+    </div>
+  );
+}
